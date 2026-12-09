@@ -122,6 +122,7 @@ logged, never guessed. [`config.example.json`](config.example.json) has them all
 | `screensaver_ok` | `true` / `false` | OK on the screensaver opens the title on screen in its app (straight to the title when its link is known, else the app's home); any other key still wakes it, and the caption says so. Off by default: the screensaver then wakes on any key, shows no hint and looks up no links. Also Home Settings, OK on the screensaver opens the title. |
 | `city` | `{ "name", "latitude", "longitude" }` | The weather and the sunset that turns the theme dark. Without a city there is no weather. |
 | `theme` | `auto`, `light`, `dark` | `auto` is dark from sunset to sunrise. |
+| `drawing` | `auto`, `smooth`, `light` | Home Settings → Drawing. `auto` (default) uses light drawing before Android 12 or below 3 GiB of usable RAM. `smooth` uses hardware layers on Android 12+ even on low-RAM TVs (more memory, potentially smoother focus); older Android always uses light drawing. `light` saves memory by disabling hardware layers and caching the weather and quotes drawer cards. |
 | `top_of_screen` | `picks`, `continue` | The top of the home screen: TMDB's picks (default) or Continue Watching, which needs `READ_TV_LISTINGS` (see Continue Watching above). Also Home Settings → Top of the screen. |
 | `temperature` | `auto`, `C`, `F` | |
 | `clock` | `auto`, `24h`, `12h` | |
