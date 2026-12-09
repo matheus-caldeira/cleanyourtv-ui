@@ -85,6 +85,11 @@ final class TvConfig {
                         String.valueOf(city.getDouble("longitude")));
             }
             if (o.has("theme")) Prefs.setTheme(o.getString("theme"));
+            if (o.has("drawing")) {
+                String drawing = o.optString("drawing");
+                if (Prefs.validDrawing(drawing)) Prefs.setDrawing(drawing);
+                else AppLog.w("config.json: drawing skipped");
+            }
             if (o.has("top_of_screen")) {
                 String top = o.optString("top_of_screen").trim();
                 if (top.equals(Prefs.TOP_PICKS) || top.equals(Prefs.TOP_CONTINUE)) Prefs.setTopOfScreen(top);

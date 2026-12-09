@@ -181,4 +181,8 @@
     <string name="add_currency_pair">Währungspaar hinzufügen</string>
     <string name="invalid_currency_pair">Gib ein Währungspaar wie EUR/RON ein.</string>
     <string name="duplicate_currency_pair">Dieses Paar steht bereits in der Liste.</string>
+    <string name="drawing">"Darstellung"</string>
+    <string name="drawing_auto">"Auto"</string>
+    <string name="drawing_smooth">"Flüssig"</string>
+    <string name="drawing_light">"Leicht"</string>
 </resources>

@@ -30,11 +30,16 @@ import java.util.function.Supplier;
 final class Ui {
     private Ui() {}
 
-    /** Cheaper drawing paths for older Android versions and TVs with less than 3 GiB of usable RAM. */
-    static final boolean LEGACY = Build.VERSION.SDK_INT < 31 || smallMemory();
+    /** Cheaper drawing paths, selected once settings can be read and whenever Drawing changes. */
+    static volatile boolean LEGACY;
+
+    static void applyDrawing() {
+        String drawing = Prefs.drawing();
+        LEGACY = Build.VERSION.SDK_INT < 31 || "light".equals(drawing)
+                || ("auto".equals(drawing) && smallMemory());
+    }
 
     private static boolean smallMemory() {
-        // LEGACY is initialized before Ui.init provides a Context.
         try (BufferedReader reader = new BufferedReader(new FileReader("/proc/meminfo"))) {
             String line = reader.readLine();
             if (line != null && line.startsWith("MemTotal:")) {

@@ -376,4 +376,8 @@
     <string name="add_currency_pair">הוספת צמד מטבעות</string>
     <string name="invalid_currency_pair">הזינו צמד מטבעות כמו EUR/RON.</string>
     <string name="duplicate_currency_pair">הצמד הזה כבר ברשימה.</string>
+    <string name="drawing">"ציור"</string>
+    <string name="drawing_auto">"אוטומטי"</string>
+    <string name="drawing_smooth">"חלק"</string>
+    <string name="drawing_light">"קל"</string>
 </resources>

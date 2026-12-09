@@ -397,4 +397,8 @@
     <string name="add_currency_pair">Döviz çifti ekle</string>
     <string name="invalid_currency_pair">EUR/RON gibi bir döviz çifti girin.</string>
     <string name="duplicate_currency_pair">Bu çift zaten listede.</string>
+    <string name="drawing">"Çizim"</string>
+    <string name="drawing_auto">"Otomatik"</string>
+    <string name="drawing_smooth">"Akıcı"</string>
+    <string name="drawing_light">"Hafif"</string>
 </resources>

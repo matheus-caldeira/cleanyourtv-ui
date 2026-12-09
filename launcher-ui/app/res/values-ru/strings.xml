@@ -429,4 +429,8 @@
     <string name="add_currency_pair">Добавить валютную пару</string>
     <string name="invalid_currency_pair">Введи валютную пару, например EUR/RON.</string>
     <string name="duplicate_currency_pair">Эта пара уже в списке.</string>
+    <string name="drawing">"Отрисовка"</string>
+    <string name="drawing_auto">"Авто"</string>
+    <string name="drawing_smooth">"Плавно"</string>
+    <string name="drawing_light">"Легко"</string>
 </resources>
