@@ -70,7 +70,8 @@ TV_HOST=192.168.1.50 CONFIG=my-config.json KEY_SERVICE=1 launcher-ui/build-and-i
 | Release | `RELEASE=1 launcher-ui/build.sh` | Nothing about a TV. `VERSION_NAME`, `VERSION_CODE` and `KEYSTORE` (with `KEYSTORE_PASS`, `KEY_ALIAS`, `KEY_PASS`) as in the script's header |
 
 A personal build still takes `config.json`, and what it sets wins over `config.properties`. The release workflow,
-[`release-ui.yml`](../.github/workflows/release-ui.yml), builds the release APK when a `ui-v1.2.0` tag is pushed.
+[`release-ui.yml`](../.github/workflows/release-ui.yml), builds the release APK when a `ui-v1.2.0-alpha1` tag is pushed (`-alphaN`, `-betaN` and `-rcN` make a pre-release), and
+the owner approves the signing step.
 
 Changing settings later, with the clone:
 

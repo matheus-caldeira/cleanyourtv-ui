@@ -21,3 +21,8 @@ bench-results/
 *.aab
 launcher/hs_err_pid*.log
 launcher/replay_pid*.log
+
+# Your own settings (the TV's address) stay local: copy .env.example to .env.local.
+.env
+.env.*
+!.env.example
