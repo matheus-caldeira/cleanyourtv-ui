@@ -480,4 +480,8 @@
     <string name="add_currency_pair">Add currency pair</string>
     <string name="invalid_currency_pair">Enter a currency pair like EUR/RON.</string>
     <string name="duplicate_currency_pair">This pair is already on the list.</string>
+    <string name="drawing">"Drawing"</string>
+    <string name="drawing_auto">"Auto"</string>
+    <string name="drawing_smooth">"Smooth"</string>
+    <string name="drawing_light">"Light"</string>
 </resources>

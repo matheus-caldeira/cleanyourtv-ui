@@ -471,4 +471,8 @@
     <string name="add_currency_pair">Adicionar par de moedas</string>
     <string name="invalid_currency_pair">Digite um par de moedas como EUR/RON.</string>
     <string name="duplicate_currency_pair">Esse par já está na lista.</string>
+    <string name="drawing">"Desenho"</string>
+    <string name="drawing_auto">"Auto"</string>
+    <string name="drawing_smooth">"Suave"</string>
+    <string name="drawing_light">"Leve"</string>
 </resources>

@@ -531,11 +531,7 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
         drawerLayer = new Layer(a, DRAWER);
         sheetLayer = new Layer(a, SHEET);
         toastLayer = new Layer(a, TOAST);
-        // Hardware layers on the GPU: only the one that changed is redrawn; moving, fading and scaling stay cheap.
-        // Not on Android 9 to 11: on older GPUs (a Mi Box 3's Mali-450) redrawing and compositing a big layer on every
-        // frame cost more than drawing straight to the screen (measured: focus on the picks 33 → 12 ms a frame, the
-        // drawer 19 → 17 ms).
-        for (View v : new View[] {heroLayer, status, platter, tiles, drawerLayer, sheetLayer}) v.setLayerType(Ui.LEGACY ? LAYER_TYPE_NONE : LAYER_TYPE_HARDWARE, null);
+        applyDrawingLayers();
         for (View v : new View[] {sky, heroLayer, status, platter, tiles, drawerLayer, sheetLayer, toastLayer}) {
             v.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);   // TalkBack reads the items (Spoken)
             addView(v);
@@ -570,10 +566,28 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
         setDrawerItems(drawerList(a));
     }
 
+    // Hardware layers on the GPU: only the one that changed is redrawn; moving, fading and scaling stay cheap.
+    // Not before Android 12: on older GPUs (a Mi Box 3's Mali-450) redrawing and compositing a big layer on every
+    // frame cost more than drawing straight to the screen. Auto also opts out on low-RAM TVs.
+    private void applyDrawingLayers() {
+        int type = Ui.LEGACY ? LAYER_TYPE_NONE : LAYER_TYPE_HARDWARE;
+        for (View v : new View[] {heroLayer, status, platter, tiles, drawerLayer, sheetLayer}) {
+            if (v.getLayerType() != type) {
+                v.setLayerType(type, null);
+                v.invalidate();
+            }
+        }
+        if (!Ui.LEGACY) {
+            weatherSnapshot.clear();
+            quotesSnapshot.clear();
+        }
+    }
+
     // MARK: - Lifecycle (called by HomeActivity)
 
     void resume() {
         if (running) return;
+        applyDrawingLayers();
         running = true;
         checkNight(false);
         long now = SystemClock.uptimeMillis();
@@ -2068,12 +2082,14 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
     }
 
     /**
-     * Android 9 to 11: a drawer card's content (its text and symbols, not its glass) kept as a bitmap. The drawer is
+     * Light drawing path: a drawer card's content (its text and symbols, not its glass) kept as a bitmap. The drawer is
      * redrawn on every frame of its focus animation, and laying that text out again took ~15 ms a frame on a Mi Box 3.
      */
     private static final class Snapshot {
         private Bitmap bitmap;
         private String key = "";
+
+        void clear() { bitmap = null; key = ""; }
 
         void draw(Canvas c, RectF r, String key, Consumer<Canvas> content) {
             int left = Math.round(r.left), top = Math.round(r.top);

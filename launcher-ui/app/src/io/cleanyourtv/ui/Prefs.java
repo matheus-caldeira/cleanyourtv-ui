@@ -28,6 +28,7 @@ final class Prefs {
     static void init(Context c) {
         app = c.getApplicationContext();
         Ui.applyLanguage(app);   // the language picked on the TV, now that it can be read
+        Ui.applyDrawing();
         fixDreamComponent();
     }
 
@@ -72,6 +73,22 @@ final class Prefs {
     }
 
     static void setTheme(String v) { put("theme", v); }
+
+    /** "auto" keeps the device rule, "smooth" uses hardware layers on Android 12+, "light" saves RAM. */
+    static final String[] DRAWINGS = {"auto", "smooth", "light"};
+
+    static boolean validDrawing(String v) { return java.util.Arrays.asList(DRAWINGS).contains(v); }
+
+    static String drawing() {
+        String v = sp().getString("drawing", "auto");
+        return validDrawing(v) ? v : "auto";
+    }
+
+    static void setDrawing(String v) {
+        if (!validDrawing(v)) return;
+        put("drawing", v);
+        Ui.applyDrawing();
+    }
 
     static final String TOP_PICKS = "picks", TOP_CONTINUE = "continue";
 
@@ -171,6 +188,7 @@ final class Prefs {
         if (app == null) return;
         app.getSharedPreferences("settings", Context.MODE_MULTI_PROCESS);
         Ui.applyLanguage(app);
+        Ui.applyDrawing();
     }
 
     // MARK: - At power-on

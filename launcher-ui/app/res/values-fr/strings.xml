@@ -368,4 +368,8 @@
     <string name="add_currency_pair">Ajouter une paire de devises</string>
     <string name="invalid_currency_pair">Saisissez une paire de devises comme EUR/RON.</string>
     <string name="duplicate_currency_pair">Cette paire figure déjà dans la liste.</string>
+    <string name="drawing">"Rendu"</string>
+    <string name="drawing_auto">"Auto"</string>
+    <string name="drawing_smooth">"Fluide"</string>
+    <string name="drawing_light">"Léger"</string>
 </resources>
