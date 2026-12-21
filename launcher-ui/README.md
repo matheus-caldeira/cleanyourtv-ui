@@ -14,7 +14,7 @@ You need ADB (Android's platform-tools) on a computer on the same Wi-Fi as the T
 on (Settings → Device Preferences → About → press OK on **Build** seven times → Developer options).
 
 1. Download `CleanYourTV-UI-<version>.apk` from the [releases](https://github.com/matheus-caldeira/cleanyourtv-ui/releases)
-   and check it against the `.sha256` beside it.
+   and check it against the `SHA256SUMS` beside it (a `.sha256` file on 1.1.0).
 2. Install it and make it Home:
    ```bash
    adb connect 192.168.1.50
